@@ -10,7 +10,7 @@ Turn every Experiment into a Standardized Asset — comparable, versionable, sha
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/your-org/traceos.git
+git clone https://github.com/grcasi/traceos.git
 cd traceos
 pip install -e .
 
@@ -59,7 +59,7 @@ experiment run configs/bottle.yaml
 **Prerequisites**: Python 3.10+, pip
 
 ```bash
-git clone https://github.com/your-org/traceos.git
+git clone https://github.com/grcasi/traceos.git
 cd traceos
 pip install -e .
 ```
