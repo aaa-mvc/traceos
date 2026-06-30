@@ -1,0 +1,103 @@
+# TraceOS Golden Demo: Bottle Task
+# Command: experiment run configs/bottle.yaml
+# Immutable -- do not change structure
+
+experiment:
+  id: "exp_bottle_golden"
+  name: "bottle-golden-demo"
+  description: "Golden Demo: ABC-DiT on bottles-in-bin"
+
+  dataset:
+    id: "ds_bottle_golden"
+    plugin: abc
+    name: bottles_in_bin
+    version: latest
+    format: mcap
+    splits: [train, val]
+    cache_dir: ./cache
+
+  model:
+    id: "mdl_bottle_golden"
+    plugin: abc
+    architecture: dit-xl
+    checkpoint: null
+    config:
+      hidden_size: 1536
+      depth: 32
+      num_heads: 24
+      state_dim: 14
+      action_dim: 14
+      chunk_length: 30
+
+  environment:
+    id: "env_bottle_golden"
+    type: sim
+    simulator: mujoco
+    robot:
+      name: yam
+      dof: 14
+      gripper: parallel_jaw
+    cameras:
+      - { name: top, width: 224, height: 224, fps: 30 }
+      - { name: left_wrist, width: 224, height: 224, fps: 30 }
+      - { name: right_wrist, width: 224, height: 224, fps: 30 }
+
+  trainer:
+    id: "trn_bottle_golden"
+    plugin: abc
+    batch_size: 90
+    steps: 75000
+    learning_rate: 1.0e-4
+    gpus: 8
+    mixed_precision: bf16
+    optimizer:
+      type: adamw
+      beta1: 0.9
+      beta2: 0.95
+      weight_decay: 0.01
+    scheduler:
+      type: linear_warmup
+      warmup_steps: 1000
+
+  evaluation:
+    id: "evl_bottle_golden"
+    plugin: abc
+    seed: 20260511
+    save_video: true
+    metrics: [success_rate, mean_bottles_in_bin]
+    tasks:
+      - id: "tsk_put_bottles_sim"
+        name: put_bottles_sim
+        type: sim
+        num_episodes: 20
+        timeout_per_episode: 120
+
+  analysis:
+    id: "anl_bottle_golden"
+    capability_schema: robotics
+    dimensions:
+      - { id: "cap_success", name: success_rate, label: "Success Rate", weight: 0.4,
+          metrics: [met_success_rate] }
+      - { id: "cap_speed", name: speed, label: "Speed", weight: 0.2,
+          metrics: [met_episode_duration] }
+      - { id: "cap_precision", name: precision, label: "Precision", weight: 0.2,
+          metrics: [met_trajectory_smoothness] }
+      - { id: "cap_robustness", name: robustness, label: "Robustness", weight: 0.2,
+          metrics: [met_success_variance] }
+    failure_taxonomy: robotics_default
+    radar: true
+
+  artifacts:
+    checkpoint: true
+    videos: true
+    metrics: true
+    logs: true
+    summary: true
+    report: true
+    analysis: true
+
+  metadata:
+    id: "met_bottle_golden"
+    tags: [bc, bimanual, manipulation, golden-demo]
+    authors: [traceos-team]
+    project: traceos-golden-demo

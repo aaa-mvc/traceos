@@ -1,0 +1,61 @@
+experiment:
+  id: "exp_dummy"
+  name: "dummy-test"
+  description: "Dummy Adapter validation"
+
+  dataset:
+    id: "ds_dummy"
+    plugin: dummy
+    name: dummy_data
+    cache_dir: ./cache
+
+  model:
+    id: "mdl_dummy"
+    plugin: dummy
+    architecture: dummy_arch
+
+  trainer:
+    id: "trn_dummy"
+    plugin: dummy
+    batch_size: 8
+    steps: 1
+    learning_rate: 1.0e-4
+    gpus: 0
+    optimizer:
+      type: adamw
+    scheduler:
+      type: linear_warmup
+      warmup_steps: 1
+
+  evaluation:
+    id: "evl_dummy"
+    plugin: dummy
+    metrics: [success_rate]
+    tasks:
+      - id: "tsk_dummy"
+        name: dummy_task
+        type: sim
+        num_episodes: 3
+        timeout_per_episode: 10
+
+  analysis:
+    id: "anl_dummy"
+    capability_schema: robotics
+    dimensions:
+      - { id: "cap_success", name: success_rate, label: "Success Rate", weight: 1.0,
+          metrics: [met_success_rate] }
+
+  artifacts:
+    checkpoint: true
+    videos: false
+    metrics: true
+    logs: true
+    summary: true
+    report: true
+    analysis: true
+
+  metadata:
+    id: "met_dummy"
+    tags: [dummy, validation]
+    authors: [traceos-team]
+    project: traceos-validation
