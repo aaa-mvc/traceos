@@ -208,8 +208,12 @@ class EvaluationSpec:
     metrics: list[str] = field(default_factory=list)
 
 
-@dataclass
+@dataclass(frozen=True)
 class CapabilityDimension:
+    """Immutable capability dimension definition (RFC-0001).
+
+    Frozen to prevent runtime mutation of schema-derived objects.
+    """
     id: str
     name: str
     label: str

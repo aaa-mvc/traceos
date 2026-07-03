@@ -171,6 +171,12 @@ Analysis Engine (capability / failure / compare / recommend)
 
 ---
 
+## Standards
+
+TraceOS capability analysis follows the [Capability Schema Spec](https://github.com/aaa-mvc/capability-schema-spec) — a lightweight standard for defining what a capability is, how metrics witness it, and how evidence supports scores. The schema is consumed by `schema_adapter.py` (transformation-only, no runtime participation).
+
+---
+
 ## Status
 
 | Metric | Value |
