@@ -1,6 +1,9 @@
 """
 Schema Adapter: Capability Schema Spec → TraceOS CapabilityDimension.
 
+  Spec repo: https://github.com/aaa-mvc/capability-schema-spec
+  Runtime:   https://github.com/aaa-mvc/traceos
+
 This module is a validation and transformation layer only.
 It does NOT participate in runtime execution.
 It does NOT modify any existing analyzer.
